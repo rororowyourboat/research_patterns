@@ -4,6 +4,7 @@ from itertools import combinations, product
 import json
 from pathlib import Path
 from statistics import mean
+from random import Random
 
 UNIT = 100_000_000
 POLICIES = ("fresh", "greedy", "four_chains", "elite")
@@ -55,25 +56,36 @@ def validate(paths, partial=False):
     return runs
 
 
+def bootstrap(diffs):
+    """Exploratory percentile interval from independent seed pairs within one size."""
+    rng = Random(2026)
+    n = len(diffs)
+    means = sorted(sum(rng.choices(diffs, k=n)) / (n * UNIT) for _ in range(10000))
+    return means[249], means[9749]
+
+
 def summarize(runs):
     print(f"{len(runs)} verified witnesses")
     print("size policy        mean sum at each evaluation budget")
     print(" " * 18, " ".join(f"{k:>7}" for k in CHECKS))
     for n in SIZES:
-        for name in POLICIES:
-            data = [r for (size, _, p), r in runs.items() if size == n and p == name]
-            if data:
-                means = [mean(r["trace"][str(k)] for r in data) / UNIT for k in CHECKS]
-                print(f"{n:4} {name:13}", " ".join(f"{s:7.4f}" for s in means))
-        seeds = [s for s in range(1, 25) if (n, s, "elite") in runs]
+        seeds = [s for s in range(1, 25) if all((n, s, p) in runs for p in POLICIES)]
         if not seeds:
             continue
+        for name in POLICIES:
+            data = [runs[n, s, name] for s in seeds]
+            means = [mean(r["trace"][str(k)] for r in data) / UNIT for k in CHECKS]
+            print(f"{n:4} {name:13}", " ".join(f"{s:7.4f}" for s in means))
+
         def compare(k):
             def value(s, policy):
                 return runs[n, s, policy]["trace"][str(k)]
             diffs = [value(s, "elite") - value(s, "four_chains") for s in seeds]
             counts = [sum((v > 0) - (v < 0) == sign for v in diffs) for sign in (1, 0, -1)]
-            print(f"{n:4} elite minus four chains at {k:4}: {mean(diffs)/UNIT:+.6f}, W/T/L {counts}")
+            lo, hi = bootstrap(diffs)
+            print(f"{n:4} elite minus four chains at {k:4}: {mean(diffs)/UNIT:+.6f}, "
+                  f"W/T/L {counts}, paired interval [{lo:+.6f}, {hi:+.6f}]")
+
         compare(64)
         compare(8192)
 

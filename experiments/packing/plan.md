@@ -12,3 +12,7 @@ Before the full run we timed 128 proposals per policy on seed 0 to size the run.
 Primary comparison is elite versus four chains at the final budget, paired by seed within each size. Report mean difference in radius sum and win/tie/loss counts. Compare greedy and fresh as secondary baselines and inspect learning curves. Hypothesis before running the full comparison: elite improves early scores by sharing improvements but may lose at larger budgets if the archive fills with near duplicates. This experiment measures scores, not genealogical diversity.
 
 Verify every final certificate using exact integer inequalities independently of the numerical optimizer. Report all failures. No claim of optimality, discovery of a record or replication of an LLM experiment is intended. If time is insufficient, retain completed paired blocks only and disclose truncation.
+
+## Analysis addition after partial results
+
+We added exploratory paired bootstrap intervals after seeing interim results. Within each size and checkpoint, resample the seed differences with replacement 10,000 times using Python Random(2026). Report the 250th and 9,750th ordered mean differences. These intervals describe variation over seeds for the chosen generator. They do not account for multiple comparisons or transfer to other problems. The primary final-budget comparison, number of seeds, policies and budgets remain unchanged.
