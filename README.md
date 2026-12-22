@@ -12,6 +12,7 @@ The [comparison with Unified v3](connections/unified-v3.md) connects this resear
 
 ## Start here
 
+- **Considering AI at your firm?** Use the [adoption guide](adopting-ai.md) to identify checkable tasks, budget review capacity and design a pilot.
 - **Using these ideas today?** Open the [field guide](field-guide.md) for math, coding and discovery workflows, prompts and stopping rules.
 - **Studying the papers?** Start with the [evidence index](sources.md). Each reading note points to specific tables, describes the intervention and explains what the evidence leaves unresolved.
 - **Testing a workflow?** Try the [experiments](experiments/README.md), including a replay of 2,715 distinct annotated math proposals from 458 problems and a fixed-bank coding exercise.
