@@ -4,6 +4,23 @@
 
 These notes summarize author reports. Scores from different protocols should be read in their original settings.
 
+## Reading paths
+
+| Decision | Papers and comparison | Start with |
+| --- | --- | --- |
+| Revise or preserve the current answer? | [Huang, Self-Debugging and SCoRe](papers/feedback.md) | Oracle stopping, execution and learned correction |
+| How to allocate generation budget? | [Self-consistency and test-time compute](papers/allocation.md) | Vote, verifier or mixed search |
+| Can an answer conceal a reasoning error? | [Let's Verify Step by Step](papers/verification.md) | Figure 3 and the [annotation audit](experiments/README.md) |
+| How to turn a failure into a constraint? | [Combinatorial Sketching](studies/03-counterexamples.md) | A finite solver and its termination conditions |
+| Can computation check a derivation? | [Code-based self-verification](studies/04-experimentation.md) | Compare prompts before adding votes |
+| Where do Lean systems spend effort? | [LeanDojo, Aristotle and DeepSeek-Prover-V2](papers/formal.md) | Retrieval, lemma generation and subgoal curricula |
+| Does better patch selection save time? | [Agentless, EvalPlus and METR](papers/software.md) | Patch, evaluation suite and human task as distinct units |
+| Which state should survive? | [SWE-agent, Reflexion, AlphaGeometry2, scaling agents and Darwin Gödel Machine](papers/coordination.md) | Interface, reflection, facts, coordination and software changes |
+| What should evolve? | [AlphaEvolve and Mathematical Exploration and Discovery at Scale](papers/evolution.md) | Witnesses versus programs that discover them |
+| What should be rewarded? | [DeepSeek-Prover-V2 and SWE-RL](papers/training.md) | Checked proofs versus patch similarity |
+
+These are targeted readings of primary papers, with versions linked where available. They were chosen for contrasts in mechanisms, accessible methods and interpretable comparisons. This is a selective review, with historical model versions and heterogeneous budgets. The following shorter entries provide additional context.
+
 ## Mathematical reasoning
 
 - [Gemini Deep Think at IMO 2025](https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/) describes parallel exploration and natural-language proofs graded by IMO coordinators. The system scored 35/42. The report does not isolate the effect of parallel thinking.

@@ -8,12 +8,18 @@ That describes a useful loop. It leaves three questions open. Who decides what c
 
 ## Start here
 
-1. [Map the problem](taxonomy.md) by its constraints and the evidence needed to accept a result.
-2. [Study generate, verify, repair](studies/01-repair.md) through a shared math and coding example.
-3. [Check the evidence](sources.md) for what real systems achieved and what remains uncertain.
-4. [Use the study template](studies/template.md) to compare the next pattern with an existing one.
+- **Using these ideas today?** Open the [field guide](field-guide.md) for math, coding and discovery workflows, prompts and stopping rules.
+- **Studying the papers?** Start with the [evidence index](sources.md). Each reading note points to specific tables, describes the intervention and explains what the evidence leaves unresolved.
+- **Testing a workflow?** Try the [experiments](experiments/README.md), including a replay of 2,715 distinct annotated math proposals from 458 problems and a fixed-bank coding exercise.
+- **Designing a system?** Classify the task and the workflow separately using the [taxonomy](taxonomy.md).
 
-## What we've learned so far
+## Three findings that changed our approach
+
+1. **Count regressions as well as repairs.** In [SCoRe's MATH500 comparison](papers/feedback.md), the base model fixed 23 answers and broke 79. The trained model fixed 29 and broke seven. Preserving good answers accounts for much of the difference in second-turn behavior.
+2. **Measure whether you can select a success.** In [our PRM800K audit](experiments/README.md), 58.30% of problem groups contained a human-labeled solution. Picking by the supplied verifier score selected one 32.10% of the time. This is a selected annotation bank with noisy labels. It illustrates a diagnostic, not a general model accuracy estimate.
+3. **Test the behavior that must change.** On SWE-bench Lite, [Agentless](papers/software.md) went from 77 resolved issues with voting to 81 with regressions and 96 after adding reproduction tests. Existing tests and a bug reproduction answer different questions.
+
+## How the systems differ
 
 - **Formal checking is one route to strong results.** [Gemini Deep Think and Aristotle](sources.md#mathematical-reasoning) both reported gold-level performance on 2025 IMO problems. One produced natural-language proofs for human graders. The other combined informal reasoning, Lean proof search and a geometry solver. The headline score alone tells us little about the assurance each workflow provides.
 - **The model can write the search procedure.** [AlphaEvolve](sources.md#discovery) evolved programs that find mathematical constructions. This lets a single proposal generate many candidates. A better construction can improve a bound while leaving optimality open.
@@ -27,16 +33,16 @@ Each row names a mechanism. A single system can use several. The order puts clos
 | Study | Pattern | Question that distinguishes it | Status |
 | --- | --- | --- | --- |
 | 01 | [Generate, verify, repair](studies/01-repair.md) | Can a diagnostic improve the current candidate? | Worked example |
-| 02 | Parallel search and best-of-N | When does a fresh attempt beat another repair? | Next |
-| 03 | Counterexample-guided search | What changes when every discovered failure becomes a constraint? | Planned |
-| 04 | Computational experimentation | Can examples help us choose the claim itself? | Planned |
-| 05 | Evolutionary search | When should we preserve a population of programs? | Planned |
-| 06 | Informal reasoning and formal verification | Where should we translate an idea into a checkable statement? | Planned |
-| 07 | Recursive decomposition | Which subresults can be verified and reused independently? | Planned |
-| 08 | Retrieval and context selection | Which existing facts should be available at each step? | Planned |
-| 09 | Persistent memory and asynchronous work | What must survive a handoff between workers or sessions? | Planned |
-| 10 | Reinforcement learning with verifiable rewards | When should feedback change future model behavior through training? | Planned |
+| 02 | [Parallel search and best-of-N](studies/02-search.md) | When does a fresh attempt beat another repair? | Worked comparison |
+| 03 | [Counterexample-guided search](studies/03-counterexamples.md) | What changes when every discovered failure becomes a constraint? | Executable example |
+| 04 | [Computational experimentation](studies/04-experimentation.md) | Can examples help us choose the claim itself? | Executable example |
+| 05 | [Evolutionary search](studies/05-evolution.md) | When should we preserve a population of programs? | Local experiment |
+| 06 | [Informal reasoning and formal verification](studies/06-formalization.md) | Where should we translate an idea into a checkable statement? | Study design |
+| 07 | [Recursive decomposition](studies/07-decomposition.md) | Which subresults can be verified and reused independently? | Worked example |
+| 08 | [Retrieval and context selection](studies/08-retrieval.md) | Which existing facts should be available at each step? | Diagnostic exercise |
+| 09 | [Persistent memory and asynchronous work](studies/09-memory.md) | What must survive a handoff between workers or sessions? | Handoff protocol |
+| 10 | [Reinforcement learning with verifiable rewards](studies/10-training.md) | When should feedback change future model behavior through training? | Study design |
 
 ## How we compare
 
-For each pattern, trace one mathematical task and one programming task, identify the closest alternative, and propose a comparison under a fixed budget. Record failures and human interventions alongside successful outputs. Distinguish **reported findings**, **worked examples**, **hypotheses** and **measured replications**. This repository currently contains a literature synthesis and an illustrative study. No benchmark results have been reproduced here.
+For each pattern, trace one mathematical task and one programming task, identify the closest alternative, and propose a comparison under a fixed budget. Record failures and human interventions alongside successful outputs. Distinguish **reported findings**, **worked examples**, **hypotheses** and **measured replications**. Use the [study template](studies/template.md) for additions. Our experiments cover a selected public annotation bank, a synthetic patch bank and numerical search. They do not reproduce the original model training or benchmark runs.

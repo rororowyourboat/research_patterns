@@ -1,6 +1,7 @@
 import unittest
 from fractions import Fraction
 from prm_audit import deduplicate, weights
+from packing.audit import score, UNIT
 from selection import AUDIT, BANK, SUITES, replay, select
 
 
@@ -41,6 +42,17 @@ class Selection(unittest.TestCase):
                                     ("b", 1, "found_error")]]
         self.assertEqual(weights(pool, "plurality"), [0.5, 0.5, 0])
         self.assertEqual(weights(pool, "verifier"), [0.5, 0, 0.5])
+
+
+class DiskChecks(unittest.TestCase):
+    def test_tangency(self):
+        r = UNIT // 4
+        self.assertEqual(score([[r, r, r], [3*r, r, r]]), 2*r)
+
+    def test_invalid_disks(self):
+        for disks in ([[2, 2, 3]], [[5, 5, 0]], [[3, 3, 2], [6, 3, 2]], [[2, 2, 1.0]]):
+            with self.assertRaises(ValueError):
+                score(disks)
 
 
 if __name__ == "__main__":

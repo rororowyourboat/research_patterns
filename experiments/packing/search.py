@@ -95,7 +95,7 @@ if __name__ == "__main__":
     p.add_argument("--sizes", nargs="+", type=int, default=[6, 12, 21])
     p.add_argument("--seeds", type=int, default=24)
     p.add_argument("--budget", type=int, default=8192)
-    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--start", type=int, default=1)
     args = p.parse_args()
     for seed in range(args.start, args.start + args.seeds):
         for n in args.sizes:
