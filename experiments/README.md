@@ -80,7 +80,7 @@ The audit uses inputs 5 through 31. Coverage rises from 28.57% with one draw to 
 
 ## 3. Compare search policies on a mathematical construction
 
-[Circle packing plan](packing/plan.md) compares fresh proposals, one incumbent, four chains and an elite archive under a fixed evaluation budget. The proposal generator is numerical. The output is a geometric witness we can check with integer arithmetic.
+[Circle packing study](packing/README.md) compares fresh proposals, one incumbent, four chains and an elite archive under a fixed evaluation budget. The proposal generator is numerical. The output is a geometric witness we can check with integer arithmetic.
 
 ## 4. Challenge an evidence-completeness check
 

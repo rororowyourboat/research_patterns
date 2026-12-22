@@ -4,6 +4,26 @@
 
 Pack 6, 12 or 21 disjoint open disks inside a unit square and maximize the sum of their radii. This is a numerical experiment motivated by Problem 6.36 in the [AlphaEvolve mathematical study](https://arxiv.org/pdf/2511.02864v3). It tests retention policies using ordinary random proposals and linear programming. There are no language model calls.
 
+## Result
+
+**Sharing the best four candidates helped early. Keeping four independent lines of search sometimes caught up or overtook them.** We ran 24 paired seeds for each size, four policies and 8,192 evaluations per run. All 288 final witnesses passed the [independent checker](audit.py). The [raw results](results.jsonl) include the coordinates, radii and best scores at eight checkpoints.
+
+![Search progress by disk count and best checked packing for each size](packing.png)
+
+Each curve shows a mean over seeds. The lower panels show individual best outcomes. Their policy need not be the one with the highest mean. The vertical axes differ by problem size.
+
+| Disks | Fresh | Greedy | Four chains | Elite archive | Final elite minus four chains | Elite wins / ties / losses |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 0.9804 | 1.0962 | 1.1287 | 1.1003 | −0.0284 | 8 / 0 / 16 |
+| 12 | 1.2941 | 1.5912 | 1.5971 | 1.5907 | −0.0064 | 11 / 0 / 13 |
+| 21 | 1.6250 | 2.1088 | 2.1112 | 2.1287 | +0.0175 | 15 / 0 / 9 |
+
+At 64 evaluations, the elite archive beat the four chains in 21, 22 and 22 of the 24 seeds respectively. At the final budget, the exploratory paired 95% bootstrap intervals for the difference were [−0.0472, −0.0108], [−0.0265, +0.0124] and [−0.0015, +0.0366]. Only the six-disk interval excludes zero. See the [analysis note](plan.md) for when we added intervals and how we computed them.
+
+**What we learned.** A quick trial could have led us to recommend sharing for every size. Keep a baseline alive long enough to compare at the intended budget. Sharing can displace lineages, but these runs did not record ancestry. The observed reversal cannot establish why it happened. This is evidence about these specific numerical policies. Transfer to LLM agents is a hypothesis.
+
+**What a reviewer can independently establish.** The best final scores are 1.18084199, 1.69012859 and 2.22629893 respectively. These are feasible lower bounds, without a claim of optimality or novelty. Checking one witness is sufficient to establish a bound. Checking the policy comparison additionally requires the trial plan, all seeds and trajectories. This distinction illustrates [Unified v3's evidence question](../../connections/unified-v3.md).
+
 ## Mechanism
 
 For fixed centers, each disk radius is bounded above by the distance to the closest wall. Each pair of radii must sum to at most the distance between centers. Maximizing the sum subject to these inequalities is a linear program.

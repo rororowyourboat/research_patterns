@@ -17,11 +17,12 @@ The [comparison with Unified v3](connections/unified-v3.md) connects this resear
 - **Testing a workflow?** Try the [experiments](experiments/README.md), including a replay of 2,715 distinct annotated math proposals from 458 problems and a fixed-bank coding exercise.
 - **Designing a system?** Classify the task and the workflow separately using the [taxonomy](taxonomy.md).
 
-## Three findings that changed our approach
+## Four findings that changed our approach
 
 1. **Count regressions as well as repairs.** In [SCoRe's MATH500 comparison](papers/feedback.md), the base model fixed 23 answers and broke 79. The trained model fixed 29 and broke seven. Preserving good answers accounts for much of the difference in second-turn behavior.
 2. **Measure whether you can select a success.** In [our PRM800K audit](experiments/README.md), 58.30% of problem groups contained a human-labeled solution. Picking by the supplied verifier score selected one 32.10% of the time. This is a selected annotation bank with noisy labels. It illustrates a diagnostic, not a general model accuracy estimate.
 3. **Test the behavior that must change.** On SWE-bench Lite, [Agentless](papers/software.md) went from 77 resolved issues with voting to 81 with regressions and 96 after adding reproduction tests. Existing tests and a bug reproduction answer different questions.
+4. **Compare search policies at the budget you will use.** In [288 numerical packing runs](experiments/packing/README.md), an elite archive beat four independent chains on 65 of 72 paired cases at 64 evaluations. At 8,192 evaluations it won 34 of 72. These counts pool three different sizes for orientation. The study reports each separately.
 
 ## How the systems differ
 
