@@ -6,6 +6,10 @@ This repository studies how people, models and tools solve problems together. We
 
 That describes a useful loop. It leaves three questions open. Who decides what counts as success? How does a failed attempt change the next one? What survives after the session ends?
 
+## What must survive a successful search?
+
+The [comparison with Unified v3](connections/unified-v3.md) connects this research to epistemic engineering. A correct answer, a checkable artifact and a defensible decision can require different evidence. In the [missing-document exercise](connections/case-audit.md), two histories produce the same memo. Only an independently sourced record reveals whether the plan itself was incomplete. See the [academic connections](connections/assurance-literature.md) and [proposed validation studies](connections/validation.md).
+
 ## Start here
 
 - **Using these ideas today?** Open the [field guide](field-guide.md) for math, coding and discovery workflows, prompts and stopping rules.
@@ -45,4 +49,4 @@ Each row names a mechanism. A single system can use several. The order puts clos
 
 ## How we compare
 
-For each pattern, trace one mathematical task and one programming task, identify the closest alternative, and propose a comparison under a fixed budget. Record failures and human interventions alongside successful outputs. Distinguish **reported findings**, **worked examples**, **hypotheses** and **measured replications**. Use the [study template](studies/template.md) for additions. Our experiments cover a selected public annotation bank, a synthetic patch bank and numerical search. They do not reproduce the original model training or benchmark runs.
+For each pattern, trace one mathematical task and one programming task, identify the closest alternative, and propose a comparison under a fixed budget. Record failures and human interventions alongside successful outputs. Distinguish **reported findings**, **worked examples**, **hypotheses** and **measured replications**. Use the [study template](studies/template.md) for additions. Our experiments cover a selected public annotation bank, a synthetic patch bank, numerical search and simulated evidence omissions. They do not reproduce the original model training or benchmark runs.

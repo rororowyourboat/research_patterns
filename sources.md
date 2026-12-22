@@ -44,3 +44,7 @@ These are targeted readings of primary papers, with versions linked where availa
 
 - [METR randomized study](https://arxiv.org/abs/2507.09089) covered 16 experienced developers and 246 tasks in familiar repositories. Allowing early-2025 tools increased completion time by 19% in this setting.
 - [METR follow-up, February 2026](https://metr.org/blog/2026-02-24-uplift-update/) discusses later signs of speedup, participant selection and difficulty measuring concurrent work. The authors describe the new estimate as unreliable. Neither study supplies a universal productivity multiplier.
+
+## Assurance and governance
+
+The [Unified v3 literature review](connections/assurance-literature.md) connects these studies to measurement validity, interface design, assurance cases, contestability and incident analysis. The [crosswalk](connections/unified-v3.md) distinguishes points of agreement from hypotheses and tensions.

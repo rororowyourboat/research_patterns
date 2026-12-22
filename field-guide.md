@@ -100,3 +100,11 @@ Share a checked consequence only at the scope where its assumptions hold. A theo
 - **Denominator.** All assigned tasks, parseable answers, selected failures or tasks expressible in a formal language?
 - **Uncertainty.** How many independent problems or people? Were the same tasks paired? What was excluded?
 - **Transfer.** Which model, task distribution and environment produced the result? What would break if those changed?
+
+## When an individual decision may be challenged
+
+Before accepting a result, record which claim the checker establishes and which source could contradict it. In a document task compare required sources with planned sources, planned sources with fetched versions, and claims with the fetched evidence. Mark inaccessible or unknown records explicitly.
+
+For any exception, record the authority that accepted it and how the decision can be corrected. Check the minimum evidence required while respecting confidentiality. A signature records accountability. Evaluate detection accuracy separately.
+
+See the [Unified v3 comparison](connections/unified-v3.md) and [32-case exercise](connections/case-audit.md).

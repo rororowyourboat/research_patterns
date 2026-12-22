@@ -1,4 +1,4 @@
-# Three ways to study selection
+# Four ways to study selection
 
 [Study 02](../studies/02-search.md) · [Paper on process supervision](../papers/verification.md) · [Packing experiment](packing/plan.md)
 
@@ -81,3 +81,11 @@ The audit uses inputs 5 through 31. Coverage rises from 28.57% with one draw to 
 ## 3. Compare search policies on a mathematical construction
 
 [Circle packing plan](packing/plan.md) compares fresh proposals, one incumbent, four chains and an elite archive under a fixed evaluation budget. The proposal generator is numerical. The output is a geometric witness we can check with integer arithmetic.
+
+## 4. Challenge an evidence-completeness check
+
+Run `python experiments/attestation.py`. The [Unified v3 case](../connections/case-audit.md) compares documentary evidence that looks identical downstream despite two different upstream failures. The exercise enumerates five binary fault switches. All facts and checks are synthetic.
+
+## Checks
+
+Run `python -B -m unittest discover -s experiments` from the root. The tests require no downloaded data. For the packing results use the separate [certificate audit](packing/README.md).
