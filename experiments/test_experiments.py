@@ -1,5 +1,6 @@
 import unittest
 from fractions import Fraction
+from attestation import REGISTER, SCHEDULE, approved, diagnose, enumerate_cases, produce
 from notation import normalize
 from prm_audit import deduplicate, weights
 from packing.audit import score, UNIT
@@ -52,6 +53,28 @@ class Selection(unittest.TestCase):
                                     ("b", 1, "found_error")]]
         self.assertEqual(weights(pool, "plurality"), [0.5, 0.5, 0])
         self.assertEqual(weights(pool, "verifier"), [0.5, 0, 0.5])
+
+
+class Attestation(unittest.TestCase):
+    def test_independent_manifest(self):
+        cases = list(enumerate_cases())
+        self.assertEqual(len(cases), 32)
+        for faults, case in cases:
+            self.assertEqual(approved(case, "independent"), not faults)
+
+    def test_indistinguishable_evidence(self):
+        scope = produce({"scope"})
+        retrieval = produce({"retrieval"})
+        self.assertEqual(scope.retrieved, retrieval.retrieved)
+        self.assertEqual(scope.citations, retrieval.citations)
+        self.assertEqual(scope.caveat, retrieval.caveat)
+        self.assertEqual(diagnose(scope, REGISTER), {"scope"})
+        self.assertEqual(diagnose(retrieval, REGISTER), {"retrieval"})
+        self.assertFalse(diagnose(scope, REGISTER - {SCHEDULE}))
+
+    def test_masked_fault(self):
+        self.assertEqual(produce({"scope"}), produce({"scope", "inference"}))
+        self.assertNotEqual(produce(set()), produce({"inference"}))
 
 
 class DiskChecks(unittest.TestCase):
