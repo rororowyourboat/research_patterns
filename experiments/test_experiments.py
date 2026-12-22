@@ -1,11 +1,21 @@
 import unittest
 from fractions import Fraction
+from notation import normalize
 from prm_audit import deduplicate, weights
 from packing.audit import score, UNIT
 from selection import AUDIT, BANK, SUITES, replay, select
 
 
 class Selection(unittest.TestCase):
+    def test_notation(self):
+        self.assertEqual(normalize(r"$\frac 59$"), normalize("5/9"))
+        self.assertEqual(normalize(r"-\frac{4}{8}"), normalize("-.50"))
+        self.assertEqual(normalize(".35625"), normalize("0.35625"))
+        self.assertNotEqual(normalize("3 m"), normalize("3"))
+        self.assertNotEqual(normalize("1, 2"), normalize("2, 1"))
+        self.assertEqual(normalize("1/0"), "1/0")
+        self.assertEqual(normalize("2**3"), "2**3")
+
     def test_coverage(self):
         for n in (1, 3, 5):
             coverage, stats = replay(n)

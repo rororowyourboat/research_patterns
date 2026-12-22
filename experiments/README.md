@@ -51,6 +51,14 @@ The bottom row is two separate ceilings. It asks whether a choice satisfying eac
 
 Literal equality misses equivalent expressions. The original project's grader uses additional normalization and symbolic checks. Plurality here also uses literal strings, so it shares a representation with one evaluation criterion. Before attributing a reversal to verification quality, repeat with domain-aware equivalence and independent review of disagreements.
 
+### What if we normalize the answers?
+
+Run `python experiments/notation.py /tmp/phase2_test.jsonl` on the same file. This sensitivity check strips outer whitespace and paired math delimiters, and represents simple integers, finite decimals and integer fractions as exact rationals. It preserves units, variable names, order and unsupported expressions. It never evaluates model-provided code. These rules are deliberately limited and can be inappropriate for tasks that ask for a specific representation.
+
+Holding the selected candidates fixed, the rules recover 50 additional answer matches. For instance, `.35625` and `0.35625` now agree. The ceiling on reference matches moves from 53.71% to 58.52%. Grading with those rules increases the literal vote's answer score to 30.50% and the verifier's to 27.51%.
+
+Using normalized forms for voting as well moves its human solution rate from 30.09% to 30.15%. The verifier minus plurality difference on human labels becomes +1.95 points (paired interval −1.19 to +5.18). The disagreement in point estimates survives this limited check. It remains uncertain, and a full mathematical equivalence judgment is still missing.
+
 ## 2. Exhaust a small synthetic patch bank
 
 ```sh

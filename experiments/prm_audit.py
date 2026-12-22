@@ -42,11 +42,19 @@ def summarize(items):
         print(f"{label:12} {counts[label, True]:4} exact {counts[label, False]:4} different")
 
 
+def matches(q):
+    return q.get("grade_key", q["pre_generated_answer"] == q["ground_truth_answer"])
+
+
+def vote_key(q):
+    return q.get("vote_key", q["pre_generated_answer"])
+
+
 def weights(pool, method):
-    answers = Counter(q["pre_generated_answer"] for q, _ in pool)
+    answers = Counter(vote_key(q) for q, _ in pool)
     scores = {
         "uniform": lambda q: 1,
-        "plurality": lambda q: answers[q["pre_generated_answer"]],
+        "plurality": lambda q: answers[vote_key(q)],
         "verifier": lambda q: q["pre_generated_verifier_score"],
     }
     values = [scores[method](q) for q, _ in pool]
@@ -61,31 +69,32 @@ def compare(items):
         banks[q["problem"]].append((q, label))
     print(f"{len(banks)} problems, {sum(map(len, banks.values()))} unique proposals")
     outcomes = {}
+    metric = "normalized" if "grade_key" in items[0][0] else "exact"
     for method in ("uniform", "plurality", "verifier", "oracle"):
         metrics = []
         for pool in banks.values():
             if method == "oracle":
                 # Evaluate two distinct ceilings. Neither is a deployable selector.
                 metrics.append([int(any(label == "solution" for _, label in pool)),
-                                int(any(q["pre_generated_answer"] == q["ground_truth_answer"]
+                                int(any(matches(q)
                                         for q, _ in pool)), 0])
                 continue
             w = weights(pool, method)
             accepted = sum(p for p, (_, label) in zip(w, pool) if label == "solution")
             exact = sum(p for p, (q, _) in zip(w, pool)
-                        if q["pre_generated_answer"] == q["ground_truth_answer"])
+                        if matches(q))
             unknown = sum(p for p, (_, label) in zip(w, pool) if label == "give_up")
             metrics.append((accepted, exact, unknown))
         outcomes[method] = metrics
         yes, match, uncertain = map(mean, zip(*metrics))
-        print(f"{method:10} solution {yes:.2%}  exact {match:.2%}  "
+        print(f"{method:10} solution {yes:.2%}  {metric} {match:.2%}  "
               f"solution or unknown {yes + uncertain:.2%}" if method != "oracle"
-              else f"ceilings   solution {yes:.2%}  exact {match:.2%}")
+              else f"ceilings   solution {yes:.2%}  {metric} {match:.2%}")
 
 
     from random import Random
     rng = Random(2026)
-    for index, label in enumerate(("solution", "exact")):
+    for index, label in enumerate(("solution", metric)):
         diffs = [a[index] - b[index] for a, b in zip(
             outcomes["verifier"], outcomes["plurality"])]
         resamples = sorted(sum(rng.choices(diffs, k=len(diffs))) / len(diffs)
