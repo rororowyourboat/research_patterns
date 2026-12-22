@@ -66,3 +66,7 @@ Use a set of paired counting tasks with varied endpoints and parity conditions. 
 **Prediction.** Repair will help most when the failure isolates a small error. Fresh attempts may win when the first approach relies on a false premise. Inspect losing cases to see whether that explanation holds.
 
 **Related reading.** [Agentless and Aristotle](../sources.md) illustrate different ways to structure validation. Neither result isolates the causal effect of this particular repair policy.
+
+## Further reading and measurement
+
+[Feedback evidence](../papers/feedback.md) compares oracle stopping, intrinsic critique, executable feedback and trained revision. [Study 02](02-search.md) changes the next attempt from a revision to a fresh candidate. The [local exercise](../experiments/README.md) isolates selection on a fixed bank. It does not run the proposed four-attempt model comparison above.
