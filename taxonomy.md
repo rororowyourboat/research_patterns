@@ -65,3 +65,17 @@ Feedback used to guide search can become a target for overfitting. Where possibl
 | Experts spend more time reviewing than solving | Compare total human minutes with and without assistance |
 
 These are hypotheses for choosing experiments. Record the outcome even when the suggested intervention loses.
+
+## 5. Decide what the workflow must be able to defend
+
+[Unified v3](connections/unified-v3.md) adds an institutional question. Even if the output is correct, can a reviewer establish why this particular decision was permissible? Record the decision and its audience before choosing what to retain.
+
+| Dimension | Ask separately |
+| --- | --- |
+| Consequences | How serious, reversible and widely distributed are the effects of an error? |
+| Reconstruction duty | Who may challenge this decision? What evidence do they need and for how long? |
+| Intent | Is the goal ambiguous, or are there many valid ways to achieve a clear goal? |
+| Scope | What independent evidence could reveal a source class absent from the plan? |
+| Authority | Who can prevent release, approve an exception or correct a previous decision? |
+
+A proof certificate may let us check a result without storing every search branch. A decision affecting a particular person may additionally require traceable sources and a correction process. The [worked case](connections/case-audit.md) illustrates how a verifier can be internally consistent while sharing the generator's blind spot.
